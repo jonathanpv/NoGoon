@@ -1,4 +1,4 @@
-import '@src/Popup.css';
+import './Popup.css';
 import { useStorage, withErrorBoundary, withSuspense } from '@extension/shared';
 import { exampleThemeStorage, contentBlockingStorage } from '@extension/storage';
 import { useState } from 'react';
@@ -18,7 +18,9 @@ import {
   Lock,
   ChevronLeft,
 } from 'lucide-react';
-import { Button, Switch, BlurFade } from '@extension/ui';
+import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
+import { BlurFade } from '@/components/ui/blur-fade';
 
 type Screen = 'home' | 'stats' | 'settings';
 
@@ -43,7 +45,7 @@ const Popup = () => {
   // Main Dashboard Screen
   const renderHome = () => (
     <BlurFade delay={0.1} inView>
-      <div className="relative w-full h-full overflow-hidden">
+      <div className="relative w-screen  h-screen overflow-hidden">
         {/* Decorative elements */}
         <Circle className="absolute -top-4 -left-4 w-12 h-12 text-primary/20 fill-primary/10" />
         <Star className="absolute top-6 right-4 w-6 h-6 text-primary/30 fill-primary/20 rotate-12" />
@@ -98,7 +100,8 @@ const Popup = () => {
           <div className="space-y-2 mt-auto">
             <Button
               size="lg"
-              className="w-full h-10 rounded-full text-sm font-black tracking-tighter shadow-lg"
+              variant="outline"
+              className="w-full h-10 rounded-full text-sm font-black tracking-tighter border-2 bg-transparent"
               onClick={() => setCurrentScreen('stats')}>
               View Statistics
             </Button>
@@ -129,7 +132,7 @@ const Popup = () => {
         <Triangle className="absolute bottom-6 right-4 w-10 h-10 text-primary/20 fill-primary/10 rotate-45" />
 
         {/* Main content */}
-        <div className="relative z-10 flex flex-col h-full p-4">
+        <div className="w-full relative z-10 flex flex-col h-full p-4">
           <div className="flex items-center justify-between mb-4">
             <Button
               variant="ghost"
