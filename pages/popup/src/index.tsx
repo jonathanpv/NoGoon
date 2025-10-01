@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import '@src/index.css';
 import Popup from '@src/Popup';
-import { PrivyProvider } from '@privy-io/react-auth';
 
 function init() {
   const appContainer = document.querySelector('#app-container');
@@ -10,23 +9,7 @@ function init() {
   }
   const root = createRoot(appContainer);
 
-  root.render(
-    <PrivyProvider
-      appId={(import.meta as any).env?.VITE_PRIVY_APP_ID || 'cmg74h4sm0035le0c1k99b1gz'}
-      config={{
-        appearance: {
-          theme: 'dark',
-          accentColor: '#676FFF',
-        },
-        embeddedWallets: {
-          ethereum: {
-            createOnLogin: 'users-without-wallets',
-          },
-        },
-      }}>
-      <Popup />
-    </PrivyProvider>,
-  );
+  root.render(<Popup />);
 }
 
 init();
